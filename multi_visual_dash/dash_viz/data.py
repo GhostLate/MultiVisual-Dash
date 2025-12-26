@@ -32,12 +32,17 @@ class ScatterData:
     fill: bool
     opacity: Union[int, float]
 
-    def __init__(self, name: str, mode: str, x: Union[list,  np.ndarray], y: Union[list,  np.ndarray], z: Union[list,  np.ndarray] = None):
+    def __init__(self, name: str, mode: str,
+                 x: list | np.ndarray, y: list | np.ndarray, z: list | np.ndarray = None,
+                 i: list | np.ndarray = None, j: list | np.ndarray = None, k: list | np.ndarray = None):
         self.mode = mode
         self.name = name
         self.x = x
         self.y = y
         self.z = z
+        self.i = i
+        self.j = j
+        self.k = k
 
     def __iter__(self):
         for key in self.__dict__:

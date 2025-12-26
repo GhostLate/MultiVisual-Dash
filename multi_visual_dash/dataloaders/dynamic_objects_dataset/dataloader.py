@@ -2,7 +2,7 @@ import copy
 import os
 import pickle
 
-import blosc
+import blosc2
 import numpy as np
 
 from multi_visual_dash.dataloaders.utils import transform_points
@@ -97,6 +97,6 @@ class DynamicObjectsDataLoader:
         for file_name in file_names:
             with open(os.path.join(self.scenes_dir, file_name), "rb") as f:
                 compressed_pickle = f.read()
-                depressed_pickle = blosc.decompress(compressed_pickle)
+                depressed_pickle = blosc2.decompress(compressed_pickle)
                 scenes_data = pickle.loads(depressed_pickle)
                 yield scenes_data

@@ -1,7 +1,7 @@
 import os
 import pickle
 
-import blosc
+import blosc2
 import numpy as np
 import open3d as o3d
 from tqdm import tqdm
@@ -42,7 +42,7 @@ class DynamicObjetsConverter:
             os.makedirs(os.path.dirname(save_path), exist_ok=True)
             with open(save_path, 'wb') as file:
                 pickled_data = pickle.dumps(scene_samples, protocol=pickle.HIGHEST_PROTOCOL)
-                compressed_pickle = blosc.compress(pickled_data)
+                compressed_pickle = blosc2.compress(pickled_data)
                 file.write(compressed_pickle)
 
     @staticmethod

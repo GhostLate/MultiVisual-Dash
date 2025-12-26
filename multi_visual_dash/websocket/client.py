@@ -11,7 +11,7 @@ logging.basicConfig(level=logging.INFO)
 
 
 class WebSocketClient(multiprocessing.Process):
-    ws: websockets.WebSocketClientProtocol
+    ws: websockets.ServerConnection
 
     def __init__(self, websocket_url: str, sleep_time: float = 1):
         multiprocessing.Process.__init__(self)

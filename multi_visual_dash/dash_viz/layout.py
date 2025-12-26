@@ -29,7 +29,7 @@ def init_layout(websocket_url: str, loading_widget=False) -> html.Div:
             html.Div(
                 [
                     html.Span(
-                        children='Graph: ',
+                        children='Graphs: ',
                         style={
                             'display': 'inline-block',
                             'margin': 17,

@@ -38,7 +38,7 @@ class DashApp(multiprocessing.Process):
         self.app.callback(Output('live-update-graph', 'figure'),
                           Input('name-dropdown', 'value'))(self.change_cur_plot)
 
-        self.app.run_server(host=self.host, port=self.port, dev_tools_silence_routes_logging=True, debug=False)
+        self.app.run(host=self.host, port=self.port, dev_tools_silence_routes_logging=True, debug=False)
 
     def update_data(self, msg):
         if msg:

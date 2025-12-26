@@ -14,7 +14,8 @@ if __name__ == "__main__":
 
     visualizer_server = DashVisualizer('Trajectory', address, ws_port, 8000, f"{websocket_url}/dash_client")
     visualizer_client = WebSocketClient(websocket_url)
-    for i in range(60):
+    visualizer_client1 = WebSocketClient(f"ws://{address}:{ws_port}")
+    for i in range(10):
         viz_massage = DashMessage('add2plot', "00")
         scatter = ScatterData(
             "1",
@@ -37,5 +38,5 @@ if __name__ == "__main__":
                 np.random.uniform(-1., 1., size=20))
             scatter.desc = "ped"
             viz_massage.scatters.append(scatter)
-        visualizer_client.send(dict(viz_massage))
+        visualizer_client1.send(dict(viz_massage))
         time.sleep(0.1)
